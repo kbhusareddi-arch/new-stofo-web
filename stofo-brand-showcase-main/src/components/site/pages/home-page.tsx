@@ -352,6 +352,72 @@ export function HomePage() {
       </Reveal>
 
       <Reveal>
+        <section className="border-y border-line bg-surface py-16 lg:py-22">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
+                <span className="size-1.5 rounded-full bg-brand-red" aria-hidden="true" />
+                Drive Me in Technology
+              </span>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Transforming driver training through connected mobility.
+              </h2>
+              <p className="mt-4 text-base leading-7 text-muted-foreground">
+                DriveMe brings learners, certified driving instructors, and training schools together
+                on one intelligent platform—streamlining session scheduling, progress tracking, and
+                real-time coordination.
+              </p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-line bg-paper p-4 shadow-2xs">
+                  <p className="text-sm font-bold text-ink">Smart Scheduling</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Seamless booking and route coordination between learners and trainers.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-line bg-paper p-4 shadow-2xs">
+                  <p className="text-sm font-bold text-ink">Live Progress</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Clear milestone tracking and verified feedback after every session.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button asChild className="gap-2 rounded-xl">
+                  <Link to="/products/driveme">
+                    Explore DriveMe <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="gap-2 rounded-xl bg-paper">
+                  <Link to="/contact">
+                    Partner with us <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-paper shadow-xl">
+              <img
+                src="/images/products/driveme-hero.jpg"
+                alt="DriveMe smart mobility and driver training platform interface"
+                className="aspect-[16/10] w-full object-cover"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+              />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-xl border border-paper/40 bg-paper/92 px-4 py-3 backdrop-blur-md">
+                <span className="text-xs font-bold text-ink">DriveMe · Mobility Platform</span>
+                <span className="rounded-full bg-brand-blue-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-blue">
+                  Live Initiative
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-7 sm:py-20 lg:px-10 lg:py-24">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
