@@ -57,3 +57,27 @@ export function buildCareerApplicationMailto(values: CareerApplication): string 
 
   return `mailto:${STOFO_CONTACT_EMAIL}?${query.toString()}`;
 }
+
+export type ProjectIdea = {
+  name: string;
+  email: string;
+  title: string;
+  domain: string;
+  description: string;
+};
+
+export function buildProjectIdeaMailto(values: ProjectIdea): string {
+  const subject = `Project idea submission: ${values.title.trim()}`;
+  const body = [
+    `Submitted by: ${values.name.trim()}`,
+    `Email: ${values.email.trim()}`,
+    `Project Title: ${values.title.trim()}`,
+    `Domain / Category: ${values.domain.trim()}`,
+    "",
+    "Project Idea:",
+    values.description.trim(),
+  ].join("\n");
+  const query = new URLSearchParams({ subject, body });
+
+  return `mailto:${STOFO_CONTACT_EMAIL}?${query.toString()}`;
+}

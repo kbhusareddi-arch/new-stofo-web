@@ -168,7 +168,6 @@ export function ProductsPage() {
 
 export function ProductDetailPage({ slug }: { slug: (typeof products)[number]["slug"] }) {
   const product = products.find((item) => item.slug === slug);
-  const [briefOpen, setBriefOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
@@ -177,13 +176,8 @@ export function ProductDetailPage({ slug }: { slug: (typeof products)[number]["s
   } | null>(null);
 
   useEffect(() => {
-    setBriefOpen(false);
     setVideoModalOpen(false);
     setLightboxImage(null);
-    const timer = window.setTimeout(() => {
-      setBriefOpen(true);
-    }, 240);
-    return () => window.clearTimeout(timer);
   }, [slug]);
 
   if (!product)
@@ -214,14 +208,6 @@ export function ProductDetailPage({ slug }: { slug: (typeof products)[number]["s
               <span className="inline-flex rounded-full border border-brand-red/20 bg-brand-red-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
                 {product.category}
               </span>
-              <button
-                type="button"
-                onClick={() => setBriefOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-blue/25 bg-brand-blue-soft px-3 py-1 text-xs font-semibold text-brand-blue transition-colors hover:bg-brand-blue hover:text-paper"
-              >
-                <Info size={12} aria-hidden="true" />
-                Product brief
-              </button>
             </div>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
               {product.name}
@@ -524,66 +510,6 @@ export function ProductDetailPage({ slug }: { slug: (typeof products)[number]["s
           </div>
         </div>
       </section>
-
-      <Dialog open={briefOpen} onOpenChange={setBriefOpen}>
-        <DialogContent className="max-w-lg rounded-2xl border-line bg-paper p-6 sm:p-7">
-          <DialogHeader>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-red-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
-              <Sparkles size={12} aria-hidden="true" />
-              {product.popupBrief.badge}
-            </span>
-            <DialogTitle className="mt-3 text-2xl font-bold text-ink">
-              {product.popupBrief.headline}
-            </DialogTitle>
-            <DialogDescription className="mt-2 text-sm leading-6 text-muted-foreground">
-              {product.popupBrief.summary}
-            </DialogDescription>
-          </DialogHeader>
-
-          <ul className="space-y-2.5 py-2">
-            {product.popupBrief.takeaways.map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-sm text-ink">
-                <CheckCircle2
-                  size={16}
-                  className="mt-0.5 shrink-0 text-brand-blue"
-                  aria-hidden="true"
-                />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-
-          <DialogFooter className="gap-2 sm:justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => {
-                setBriefOpen(false);
-                setVideoModalOpen(true);
-              }}
-              className="gap-2 rounded-xl"
-            >
-              <Play size={14} className="text-brand-red" aria-hidden="true" />
-              Watch demo video
-            </Button>
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => setBriefOpen(false)}
-                className="rounded-xl"
-              >
-                Explore page
-              </Button>
-              <Button asChild className="gap-1.5 rounded-xl">
-                <Link to="/contact" onClick={() => setBriefOpen(false)}>
-                  Inquire <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
 
       <Dialog open={videoModalOpen} onOpenChange={setVideoModalOpen}>
         <DialogContent className="max-w-3xl rounded-2xl border-line bg-ink p-5 text-paper sm:p-7">

@@ -121,7 +121,7 @@ export function ContactPage() {
           </label>
           <div className="flex flex-wrap items-center gap-4">
             <Button type="submit" size="lg" className="gap-2 rounded-lg">
-              Prepare email <ArrowUpRight size={16} aria-hidden="true" />
+              Send Email <ArrowUpRight size={16} aria-hidden="true" />
             </Button>
             {submitted && (
               <p role="status" className="text-sm font-medium text-brand-blue">
