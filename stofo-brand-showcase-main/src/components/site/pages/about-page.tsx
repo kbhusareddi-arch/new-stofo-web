@@ -101,13 +101,6 @@ export function AboutPage() {
                 silos, STOFO brings them together early—so products feel cohesive, dependable, and
                 ready for real-world use.
               </p>
-              <div className="mt-7">
-                <Button asChild variant="secondary" className="gap-2 rounded-xl">
-                  <Link to="/products">
-                    See our products <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
             </div>
             <div className="relative min-h-[260px] overflow-hidden">
               <img
@@ -116,6 +109,61 @@ export function AboutPage() {
                 className="size-full object-cover"
                 loading="lazy"
               />
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-7 md:pb-16 lg:px-10">
+          <div className="rounded-2xl border border-line bg-surface p-8 sm:p-10 lg:p-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">
+                Our story
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
+                How STOFO came to life.
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                STOFO Technologies began with a simple observation: great ideas often stall in the
+                gap between digital software and physical engineering. We set out to close that gap
+                by building a studio where both happen side by side.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              <div className="rounded-2xl border border-line bg-paper p-6 shadow-2xs">
+                <span className="inline-flex rounded-full bg-brand-blue-soft px-2.5 py-1 text-xs font-bold text-brand-blue">
+                  01 · The Spark
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-ink">Bridging the divide</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Started by engineers and builders frustrated by fragmented handoffs between app
+                  developers, embedded teams, and hardware fabricators.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-line bg-paper p-6 shadow-2xs">
+                <span className="inline-flex rounded-full bg-brand-red-soft px-2.5 py-1 text-xs font-bold text-brand-red">
+                  02 · The Studio
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-ink">One integrated roof</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  We combined full-stack software, IoT telemetry, smart automation, and rapid 3D
+                  prototyping into a single collaborative workflow.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-line bg-paper p-6 shadow-2xs">
+                <span className="inline-flex rounded-full bg-brand-blue-soft px-2.5 py-1 text-xs font-bold text-brand-blue">
+                  03 · Today
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-ink">Built for real impact</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Today, STOFO partners with teams and communities to turn practical everyday
+                  challenges into dependable, scalable technology.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -160,9 +208,9 @@ export function AboutPage() {
 
       <section className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:px-7 md:flex-row md:items-center md:justify-between md:py-16 lg:px-10">
         <div>
-          <h2 className="text-2xl font-bold text-ink">Explore what we are building.</h2>
+          <h2 className="text-2xl font-bold text-ink">Ready to build with us?</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            See our product portfolio or start a conversation with the team.
+            Explore open roles at STOFO or start a conversation with the team.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

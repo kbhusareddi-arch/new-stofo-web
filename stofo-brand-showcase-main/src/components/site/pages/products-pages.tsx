@@ -34,13 +34,7 @@ const portfolioTypingPhrases = [
 ] as const;
 
 export function ProductsPage() {
-  const [introPopupOpen, setIntroPopupOpen] = useState(false);
   const [activeVideoSlug, setActiveVideoSlug] = useState<string | null>(null);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIntroPopupOpen(true), 220);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const videoProduct = products.find((item) => item.slug === activeVideoSlug) ?? null;
 
@@ -61,16 +55,6 @@ export function ProductsPage() {
               <span className="size-1.5 rounded-full bg-brand-red" aria-hidden="true" />
               Our products
             </span>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setIntroPopupOpen(true)}
-              className="gap-2 rounded-lg bg-paper"
-            >
-              <Info size={14} className="text-brand-blue" aria-hidden="true" />
-              Portfolio quick brief
-            </Button>
           </div>
           <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
             Innovation across multiple industries.
@@ -135,52 +119,6 @@ export function ProductsPage() {
           </article>
         ))}
       </section>
-
-      <Dialog open={introPopupOpen} onOpenChange={setIntroPopupOpen}>
-        <DialogContent className="max-w-lg rounded-2xl border-line bg-paper p-6 sm:p-7">
-          <DialogHeader>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-blue-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
-              <Sparkles size={12} aria-hidden="true" />
-              STOFO Product Portfolio
-            </span>
-            <DialogTitle className="mt-3 text-2xl font-bold text-ink">
-              5 Initiatives Across Software & Hardware
-            </DialogTitle>
-            <DialogDescription className="mt-2 text-sm leading-6 text-muted-foreground">
-              Select any product card to view its interactive walkthrough video, system
-              architecture, specifications, and visual gallery—or watch a quick demo right here.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-2.5 py-2">
-            {products.map((product) => (
-              <Link
-                key={product.slug}
-                to={product.path}
-                onClick={() => setIntroPopupOpen(false)}
-                className="flex items-center justify-between rounded-xl border border-line bg-surface/75 px-4 py-2.5 text-sm transition-colors hover:border-brand-blue/35 hover:bg-brand-blue-soft/35"
-              >
-                <span className="font-semibold text-ink">{product.name}</span>
-                <span className="text-xs text-brand-blue">{product.category}</span>
-              </Link>
-            ))}
-          </div>
-          <DialogFooter className="gap-2 sm:justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setIntroPopupOpen(false)}
-              className="rounded-xl"
-            >
-              Browse portfolio
-            </Button>
-            <Button asChild className="gap-2 rounded-xl">
-              <Link to="/contact" onClick={() => setIntroPopupOpen(false)}>
-                Discuss a product <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
 
       <Dialog open={Boolean(videoProduct)} onOpenChange={(open) => !open && setActiveVideoSlug(null)}>
         <DialogContent className="max-w-3xl rounded-2xl border-line bg-ink p-5 text-paper sm:p-7">
